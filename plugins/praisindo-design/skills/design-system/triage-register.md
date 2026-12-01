@@ -794,16 +794,25 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | RD-01 | (2.183.0 sync) | page of one RM | D | tidak |
 | PC-07 | (2.183.0 sync) | RM profile card View Detail button | D | tidak |
 | DK-32 | (2.183.0 sync) | Take Action in three steps (exception) | X | tidak |
-| AN-02 | (2.193.1 sync) | Analytics Advanced filter drawer | D | tidak |
-| DT-25 | (2.193.1 sync) | Opportunity detail tables (Kora detail) | D | tidak |
-| FM-25 | (2.193.1 sync) | form field label is a .fld label | U | ya |
-| IC-02 | (2.193.1 sync) | icon contrast on soft tiles | U | ya |
-| DR-14 | (2.193.1 sync) | DrawerSummary at top of a drawer | U | ya |
-| DR-15 | (2.193.1 sync) | PlanCard choice and read-only chosen plan | U | ya |
-| DT-20 | (2.193.1 sync) | table on a detail page as three blocks | U | ya |
-| DT-21 | (2.193.1 sync) | stat cards 220px scroll | U | ya |
-| DT-22 | (2.193.1 sync) | activities as timeline | U | ya |
-| DT-23 | (2.193.1 sync) | one-row toolbar with More menu | U | ya |
-| DT-24 | (2.193.1 sync) | detail page size 5 | U | ya |
-| CL-05 | (2.193.1 sync) | softer dark borders | U | ya |
-| CL-06 | (2.193.1 sync) | darker field fill in dark | U | ya |
+| AN-02 | (2.193.0 sync) | Analytics Advanced filter drawer | D | tidak |
+| DT-25 | (2.193.0 sync) | Opportunity detail tables (Kora detail) | D | tidak |
+| FM-25 | (2.193.0 sync) | form field label is a .fld label | U | ya |
+| IC-02 | (2.193.0 sync) | icon contrast on soft tiles | U | ya |
+| DR-14 | (2.193.0 sync) | DrawerSummary at top of a drawer | U | ya |
+| DR-15 | (2.193.0 sync) | PlanCard choice and read-only chosen plan | U | ya |
+| DT-20 | (2.193.0 sync) | table on a detail page as three blocks | U | ya |
+| DT-21 | (2.193.0 sync) | stat cards 220px scroll | U | ya |
+| DT-22 | (2.193.0 sync) | activities as timeline | U | ya |
+| DT-23 | (2.193.0 sync) | one-row toolbar with More menu | U | ya |
+| DT-24 | (2.193.0 sync) | detail page size 5 | U | ya |
+| CL-05 | (2.193.0 sync) | softer dark borders | U | ya |
+| CL-06 | (2.193.0 sync) | darker field fill in dark | U | ya |
+| CL-07 | (2.199.0 sync) | dark neutrals like the Kora mobile app (card, raised, field, borders) | U | ya |
+| AS-01 | (2.199.0 sync) | My Tasks and To do groups of the Activities page (Kora domain) | D | tidak |
+| AS-02 | (2.199.0 sync) | Activities stat cards Total, To do, Completed | D | tidak |
+| AS-03 | (2.199.0 sync) | Activities menu badge counts To do | D | tidak |
+| AS-04 | (2.199.0 sync) | menu name My Tasks and Team Tasks | D | tidak |
+| AS-05 | (2.199.0 sync) | the word Task for what the RM schedules | D | tidak |
+| OS-01 | (2.199.0 sync) | no Assigned status of an opportunity | D | tidak |
+| OS-02 | (2.199.0 sync) | Take Action becomes Change next step | D | tidak |
+| OS-03 | (2.199.0 sync) | opportunity waiting for its task leaves the priority list | D | tidak |
