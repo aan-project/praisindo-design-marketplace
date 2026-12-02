@@ -1,4 +1,4 @@
-# Tokens and components (DS v2.199.0)
+# Tokens and components (DS v2.203.0)
 
 Generated from the Praisindo design system document v2.30 (2026-11-03); the section "Changes up to DS 2.62" at the end lists what came after. The tables below leave out the components that came from the Praisindo domain. DomainBadges and RecommendationPickDrawer are not in the starters (build such pieces from `Badge` and the generic components). KanbanBoard / KanbanCard, ProfileCard / ProfileCardBody (the card of a person or a customer name, rules PC-02..PC-04, UN-01, UN-02), NotificationBell / NotificationPanel and the overlay helpers (`toOverlay`, `useActionMenu`) ARE in the starters and the rules require them: read their props in `assets/starter-react/src/design-system/components/`.
 
@@ -66,11 +66,10 @@ Defaults shown with the default brand (`#007bff`). Intents with generated ramps:
 | Token | Light | Dark |
 |---|---|---|
 | `--color-background-neutral-page` | #fcfcfc | #0b0e13 |
-| `--color-background-neutral-default` | #ffffff | #0f1318 |
-| `--color-surface-neutral-primary` | #ffffff | #0f1318 |
-| `--color-surface-neutral-secondary` | #f7f7f7 | #161b22 |
-| `--color-surface-neutral-tertiary` | #dedede | #1b2128 |
-| `--color-surface-neutral-field` | #ffffff | #0c1015 |
+| `--color-background-neutral-default` | #ffffff | #151a21 |
+| `--color-surface-neutral-primary` | #ffffff | #151a21 |
+| `--color-surface-neutral-secondary` | #f7f7f7 | #1e242d |
+| `--color-surface-neutral-tertiary` | #dedede | #2d3540 |
 
 #### Neutral: foreground and border
 
@@ -82,10 +81,10 @@ Defaults shown with the default brand (`#007bff`). Intents with generated ramps:
 | `--color-text-tertiary` | #979797 | #8a93a1 |
 | `--color-text-secondary` | #5c5c5c | #aab1bd |
 | `--color-text-white` | #ffffff | #ffffff |
-| `--color-text-black` | #121212 | #0f1318 |
-| `--color-border-neutral-subtle` | #efefef | #141920 |
-| `--color-border-neutral-default` | #eaeaea | #1b2128 |
-| `--color-border-neutral-strong` | #dedede | #353e49 |
+| `--color-text-black` | #121212 | #151a21 |
+| `--color-border-neutral-subtle` | #efefef | #222932 |
+| `--color-border-neutral-default` | #eaeaea | #2d3540 |
+| `--color-border-neutral-strong` | #dedede | #5b6574 |
 
 #### Intent: brand
 
@@ -541,13 +540,9 @@ Names changed in DS 2.76 (components, classes) and DS 2.79 (custom properties). 
 | Renamed | `Wizard` (was StepNav), `NumberInput` (Stepper), `SegmentedControl` (SegToggle), `Avatar` (Av), `IconTile` (LiIc), `GroupTitle` (GroupT), `DetailRow` (DR), `ShortcutChips` (Sugg), `LinkButton`, `RetryButton`, `AlertAction`, `ActionMenu` (RowMenu), `InfoTooltip` (TipIcon), `AnchorNav` (JumpLayout), `SidebarToggle` (EdgeToggle), `RadioCard` (OptionCard), `Accordion` (CollapseCard), `PageHeader` (StdHead), `SearchBar` (SearchCombo), `GlobalSearch` (SiteSearch), `Table` (SimpleTbl), `GroupedNumberInput` (GroupInput), `FileUpload` (FileDrop), `Dialog` (DialogTpl), `DialogCard` (ModalCard), `PlainSection` (Section). | DS-23 |
 | Custom properties | `--color-text-*` (neutral text), `--ff`, `--fw-shift`, `--page-pad`, `--color-scrim`, `--int-*`, `--card-gap`, `--drawer-pad`, `--hero-*`, `--dlg-*`, `--frozen-r`, `--tbl-*`, `--seg-*`, `--ring-*`, `--sign-glow`. | DS-26 |
 
-## Changes in DS 2.194.0 to 2.199.0
-- Dark mode neutrals follow the Kora mobile app (CL-07, owner decision 2026-12-02): card #0f1318, raised #161b22, field #0c1015, borders #1b2128 / #141920 / #353e49; page, text and secondary text unchanged; light mode unchanged. Copy `palette.ts`; the intent tokens of dark mode re-derive from the new card.
-- The other changes of 2.194.0 to 2.198.0 (My Tasks and Task wording, opportunity status, menu order) are Kora domain rules and are not part of the skill.
-
 ## Changes in DS 2.185.0 to 2.193.1
-- Dark neutral borders: `--color-border-neutral-default` #1b2128, `-subtle` #141920, `-strong` #353e49 (CL-05, values of CL-07). `--color-surface-neutral-tertiary` follows to #1b2128.
-- New token `--color-surface-neutral-field` (white in light, #0c1015 in dark), the background of every field box, checkbox and file drop zone (CL-06).
+- Dark neutral borders: `--color-border-neutral-default` #222932, `-subtle` #1a1f26, `-strong` #3d4652 (CL-05). `--color-surface-neutral-tertiary` follows to #222932.
+- New token `--color-surface-neutral-field` (white in light, #10141a in dark), the background of every field box, checkbox and file drop zone (CL-06).
 - New tokens `--color-icon-<intent>` and `--color-icon-neutral` (3.5:1 on the soft tile, IC-02); `.i-<intent>` sets `--int-ic`; icons on tiles use `var(--int-ic,var(--int-def))`.
 - New components: `DrawerSummary` (`.dsum`, DR-14) and `PlanCard` (`.plc`, DR-15, `fixed` for the read-only look); both are in `08-drawer.css` and in the React starter.
 - Stat cards of a detail page are 220px (DT-21): `10-customer-360-three-panels.css`.
