@@ -788,7 +788,7 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | LS-02 | (2.183.0 sync) | long lists of a detail page: 10 rows, then 10 more at the end | U | ya |
 | TK-01 | (2.183.0 sync) | no hardcoded colour or shadow in styles | U | ya |
 | CD-31 | (2.183.0 sync) | description of a tab or section is an info Alert | U | ya |
-| CD-32 | (2.183.0 sync) | title of a card of a tab is above the card on detail pages | U | ya |
+| CD-32 | (2.183.0 sync) | title of a card of a tab is above the card on detail pages (replaced by CD-33 on 2026-12-03) | X | tidak |
 | DK-33 | (2.183.0 sync) | detail page template by subject | U | ya |
 | AN-01 | (2.183.0 sync) | Analytics sections are tabs | D | tidak |
 | RD-01 | (2.183.0 sync) | page of one RM | D | tidak |
@@ -827,3 +827,4 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | FZ-07 | (2.203.0 sync) | Rest period after an outcome (Kora domain) | D | tidak |
 | FZ-08 | (2.203.0 sync) | Rest period after an outcome (Kora domain) | D | tidak |
 | FZ-09 | (2.203.0 sync) | Rest period after an outcome (Kora domain) | D | tidak |
+| CD-33 | (2.204.0 sync) | title of a card of a tab is inside the card on detail pages (replaces CD-32) | U | ya |

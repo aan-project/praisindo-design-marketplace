@@ -1,4 +1,4 @@
-# Cards, Alert, Tooltip, Disclaimers, states, detail frame, names (Praisindo DS v2.203.0, skill v2.203.0)
+# Cards, Alert, Tooltip, Disclaimers, states, detail frame, names (Praisindo DS v2.204.0, skill v2.204.0)
 
 The ids are those of the Praisindo owner rules register (general rules only; product-domain rules are not in the skill). Every rule is permanent: do not change, loosen or re-interpret it; a need for something else goes to "Rule proposals" in `docs/design-system/new-components.md`. Examples in brackets name pages of the Praisindo reference application; apply the rule to the equivalent page of your product.
 
@@ -365,10 +365,10 @@ Example page: `features/examples/DetailPage.tsx` (React) and `pages/examples/det
 **Check.** Open a page with tabs: the description of the open tab is an info Alert under the tabs.
 **Guarded in Praisindo by** a unit test.
 
-### CD-32
-**Rule.** On a detail page, the title of a card in the body of a tab or in the wide column is OUTSIDE the card: the title (18px, weight 600), its count and its actions are above the card (`PlainSection`: `.sect` with `.secth`, 8px between them), and the card under it has no header (`<Card title="">`, `flush` for a table); this holds for a tab with one card too. The cards of the panels (entity panel, side panel, narrow column), of list pages and of forms keep their title inside. A description is an info Alert (CD-31) between the title and the card.
-**Meet.** Use `PlainSection` with `body={<Card title="" ... />}`; do not draw the title inside the card of a tab.
-**Check.** Open a detail page: each card of the tab has its title above it.
+### CD-33
+**Rule.** On a detail page, the title of a card in the body of a tab or in the wide column is INSIDE the card, in its header (`<Card title="...">`): the title, its count and its actions are the header of the card, as on every other page (this replaces CD-32 of 2.183.0 to 2.204.0). The title is not drawn above the card as a separate `PlainSection`. A description of the section is an info Alert (CD-31) at the top of the card body or between the tabs and the card. The three blocks of a table with a search row on a detail page (DT-20: toolbar, table and pagination, each under its title) stay as they are; the cards of the panels, of list pages and of forms keep their title inside, as always.
+**Meet.** Use `<Card title={...} actions={...} body={...} />` (`flush` for a table); do not wrap a card of a tab in `PlainSection` with `<Card title="">`.
+**Check.** Open a detail page: each card of the tab has its title in its own header.
 **Guarded in Praisindo by** a unit test.
 
 ### WG-16
