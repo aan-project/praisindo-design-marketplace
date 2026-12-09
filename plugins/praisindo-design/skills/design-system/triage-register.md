@@ -828,3 +828,14 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | FZ-08 | (2.203.0 sync) | Rest period after an outcome (Kora domain) | D | tidak |
 | FZ-09 | (2.203.0 sync) | Rest period after an outcome (Kora domain) | D | tidak |
 | CD-33 | (2.204.0 sync) | title of a card of a tab is inside the card on detail pages (replaces CD-32) | U | ya |
+| RL-10 | (2.207.0 sync) | Branch Manager does not work tasks (Kora domain) | D | tidak |
+| NT-05 | (2.207.0 sync) | who gets which notification (Kora domain) | D | tidak |
+| HO-01 | (2.207.0 sync) | task handover when an RM is away (Kora domain) | D | tidak |
+| HO-02 | (2.207.0 sync) | task handover when an RM is away (Kora domain) | D | tidak |
+| HO-03 | (2.207.0 sync) | task handover when an RM is away (Kora domain) | D | tidak |
+| HO-04 | (2.207.0 sync) | task handover when an RM is away (Kora domain) | D | tidak |
+| HO-05 | (2.207.0 sync) | task handover when an RM is away (Kora domain) | D | tidak |
+| HO-06 | (2.207.0 sync) | task handover when an RM is away (Kora domain) | D | tidak |
+| HO-07 | (2.207.0 sync) | refusal of a handed task (Kora domain) | D | tidak |
+| HO-08 | (2.207.0 sync) | refusal of a handed task (Kora domain) | D | tidak |
+| HO-09 | (2.207.0 sync) | refusal of a handed task (Kora domain) | D | tidak |

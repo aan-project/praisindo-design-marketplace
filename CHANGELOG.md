@@ -2,6 +2,7 @@
 
 One line per release, newest first.
 
+- **2.207.0** (2026-12-09) Sinkron DS 2.207.0: drawer .db>.tw,.db>.tb tetap setinggi isinya (kedua starter); aturan RL-10, NT-05, HO-01..09 khusus Kora tidak masuk skill
 - **2.204.0** (2026-12-03) Synchronised with DS 2.204.0: CD-33 replaces CD-32 (owner decision 2026-12-03): on a detail page the title of a card in a tab is inside the card, in its header, as before; the three blocks of a table with a search row (DT-20) stay; `rules-kartu.md`, `rules-general.json` and the triage updated (397 general rules); 2.200.0 to 2.202.0 (AO, FZ) are Kora domain rules, not in the skill; the starters need no change (they carry no CD-32 markup).
 - **2.203.0** (2026-12-03) Synchronised with DS 2.203.0: dark mode neutrals go back to the values before 2.199.0 (owner decision 2026-12-03; CL-07 is cancelled and superseded by CL-05; CL-05 and CL-06 have their old values again: card #151a21, raised #1e242d, field #10141a, borders #222932 / #1a1f26 / #3d4652; page, text and light mode unchanged): `palette.ts` of both starters, Design page colour guide, rules and token references restored; 2.200.0 to 2.202.0 (AO-01, AO-02, FZ-01 to FZ-09) are Kora domain rules, not in the skill; 397 general rules; starters not rebuilt (content equals 2.193.1 apart from version strings).
 - **2.193.1** (2026-11-26) Design pages of both starters regenerated for DS 2.193.0 (pages Drawer summary and Plan card, Field fill swatch; 58 pages); compare-ds run: CSS identical, Design page 91.3% (HTML) and 91.9% (React); skill-only patch.
