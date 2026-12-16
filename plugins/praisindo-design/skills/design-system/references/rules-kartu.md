@@ -156,7 +156,7 @@ Example page: `features/examples/DetailPage.tsx` (React) and `pages/examples/det
 **Guarded in Praisindo by** a browser test.
 
 ### PC-04
-**Rule.** Layout of the profile card (owner reference image, revision 3), in tokens: a flat card (1px border, `--r-card`, no shadow, 260px wide, padding 16px) with the avatar centred on top (64px, initials; the system has an icon), the name below it (weight 600, centred), the subtitle (position of an internal user, segment of a customer) in muted text, then rows with the label on the left and the value on the right (label muted, value weight 500, status as the one badge (BD-01; keputusan owner 2026-10-26, it was a medium status dot badge)), and, for a customer, a full-width soft button (`b-soft`, neutral) "View Detail" at the bottom. Two variants: internal user and customer
+**Rule.** Layout of the profile card (owner reference image, revision 3), in tokens: a flat card (1px border, `--r-card`, no shadow, 260px wide, padding 16px) with the avatar centred on top (64px: the picture of a person of the organisation, the initials of a customer, PIC-01; the system has an icon), the name below it (weight 600, centred), the subtitle (position of an internal user, segment of a customer) in muted text, then rows with the label on the left and the value on the right (label muted, value weight 500, status as the one badge (BD-01; keputusan owner 2026-10-26, it was a medium status dot badge)), and, for a customer, a full-width soft button (`b-soft`, neutral) "View Detail" at the bottom. Two variants: internal user and customer
 **Meet.** Use `ProfileCardBody`; do not restyle it.
 **Check.** Look at the card in light and dark.
 **Guarded in Praisindo by** a unit test.

@@ -1,6 +1,6 @@
 {
- "note": "General (U) rules of the Praisindo owner rules register, from the triage of 2026-11-05 (skill v2.204.0). Full text in references/rules-*.md.",
- "count": 397,
+ "note": "General (U) rules of the Praisindo owner rules register, from the triage of 2026-11-05 (skill v2.210.0). Full text in references/rules-*.md.",
+ "count": 403,
  "ids": [
   "AV-02",
   "AV-03",
@@ -135,6 +135,9 @@
   "DL-02",
   "DL-03",
   "DL-04",
+  "DOT-01",
+  "DOT-02",
+  "DOT-03",
   "DR-01",
   "DR-02",
   "DR-03",
@@ -276,6 +279,9 @@
   "PC-03",
   "PC-04",
   "PC-06",
+  "PIC-01",
+  "PIC-02",
+  "PIC-03",
   "PP-01",
   "PP-02",
   "PP-03",

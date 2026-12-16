@@ -369,3 +369,39 @@ General rules added after the owner revisions of 2026-11-11 and 2026-11-12: note
 **Meet.** Build every chart with `withChart` (the starter `optional/adapters/chartBase.ts` has `legendBottom`); do not move a legend to the top or the side.
 **Check.** Open a chart with a legend: the legend is under the chart.
 **Guarded in Praisindo by** a unit test.
+
+### PIC-01
+**Rule.** The people of the organisation (the signed-in person, a colleague in a list, a suggestion, an activity log row, a profile card) show an illustration picture in the `Avatar` (`variant="picture"`); a customer shows initials (`variant="initials"`, the default). Entity icons, product and issuer logos and the system avatar do not change. The picture is not a photo and there is no upload.
+**Meet.** Use `Avatar` from `design-system/components/Avatar.tsx`; the size is the class of the place (`hav` 36px, `av` 32px, `c3av` 80px); never draw initials for a person of the organisation or a picture for a customer.
+**Check.** Open the user menu, a profile card and a list of colleagues: a picture; open a customer: initials.
+**Guarded in Praisindo by** a unit test.
+
+### PIC-02
+**Rule.** The picture of a person is chosen from the full name by a stable hash (`avatarOf` in `design-system/components/avatarOf.ts`: FNV-1a, 32 bit; picture `h % 40 + 1`, tint `floor(h / 40) % 6`, set from the hash), so the same person always has the same picture on every screen. The user form has no gender field.
+**Meet.** Call `avatarOf(name)` and `avatarSrc`; do not store or pick a picture by hand; the 80 files are in `assets/avatars`.
+**Check.** The same name shows the same picture in the user menu and in a list.
+**Guarded in Praisindo by** a unit test.
+
+### PIC-03
+**Rule.** The pictures are licensed CC BY 4.0 ("Toon Head" by Johan Melin, DiceBear): the credit is shown in the product (a Help or Credits page, and on the Avatar page of the Design System).
+**Meet.** Keep `assets/avatars/NOTICE.md` and show the credit text on a Help or Credits page.
+**Check.** The credit with the name of the author and the licence is on a page of the product.
+**Guarded in Praisindo by** a unit test.
+
+### DOT-01
+**Rule.** Every " · " that separates the parts of one line on the screen is drawn as a small soft dot by `DotText` / `dots()` (the design-system components draw it themselves). The text stays the same: it wraps, cuts, is read and is copied as before. Not replaced: `title`, `aria-label`, `placeholder`, native `<option>`, chart labels, the document title, export and PDF text, the stored content of a log, bullet lists.
+**Meet.** Wrap the text of a line with parts in `<DotText>` or `dots(...)`; write the separator in the text as " · "; keep an icon outside the wrap.
+**Check.** Look at a line such as "Priority · Active": a dot between the parts, the copied text has " · ".
+**Guarded in Praisindo by** a unit test.
+
+### DOT-02
+**Rule.** The dot is a 4px circle, 8px on each side, centred with the text, in the colour of the text around it at 40% opacity (`kr-d` in `07-layout.css`; dark mode follows).
+**Meet.** Use the CSS of `07-layout.css` unchanged; no other size or colour.
+**Check.** A dot beside a red badge is a soft red; in dark mode it follows the text.
+**Guarded in Praisindo by** a unit test.
+
+### DOT-03
+**Rule.** No screen shows a written " · " (the exceptions of DOT-01).
+**Meet.** Every line with parts goes through DOT-01.
+**Check.** Open the screens of the product: no " · " is visible as a character.
+**Guarded in Praisindo by** an automatic browser test.

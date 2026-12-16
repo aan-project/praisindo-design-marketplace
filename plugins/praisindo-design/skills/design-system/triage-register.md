@@ -839,3 +839,17 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | HO-07 | (2.207.0 sync) | refusal of a handed task (Kora domain) | D | tidak |
 | HO-08 | (2.207.0 sync) | refusal of a handed task (Kora domain) | D | tidak |
 | HO-09 | (2.207.0 sync) | refusal of a handed task (Kora domain) | D | tidak |
+| PIC-01 | (2.210.0 sync) | general rule | U | ya |
+| PIC-02 | (2.210.0 sync) | general rule | U | ya |
+| PIC-03 | (2.210.0 sync) | general rule | U | ya |
+| DOT-01 | (2.210.0 sync) | general rule | U | ya |
+| DOT-02 | (2.210.0 sync) | general rule | U | ya |
+| DOT-03 | (2.210.0 sync) | general rule | U | ya |
+| DK-34 | (2.210.0 sync) | product domain: configuration page | D | tidak |
+| DK-35 | (2.210.0 sync) | product domain: configuration page | D | tidak |
+| DK-36 | (2.210.0 sync) | product domain: configuration page | D | tidak |
+| FZ-10 | (2.210.0 sync) | product domain: rest period page | D | tidak |
+| FZ-11 | (2.210.0 sync) | product domain: rest period page | D | tidak |
+| FZ-12 | (2.210.0 sync) | product domain: rest period page | D | tidak |
+| FZ-13 | (2.210.0 sync) | product domain: rest period page | D | tidak |
+| FZ-14 | (2.210.0 sync) | product domain: rest period page | D | tidak |
