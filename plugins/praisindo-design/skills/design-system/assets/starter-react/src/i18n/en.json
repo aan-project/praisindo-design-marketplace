@@ -608,5 +608,14 @@
  "cp.pw": "password",
  "cp.email": "email address",
  "cp.phone": "phone number",
- "cp.wa": "WhatsApp number"
+ "cp.wa": "WhatsApp number",
+ "prefs.rs.t": "Row summary",
+ "prefs.rs.l": "Details and actions of a row beside the table",
+ "prefs.rs.h": "Click a row of a list to see its details and its actions in a panel beside the table. The choice is saved for you.",
+ "prefs.rs.f": "Show row summary",
+ "prefs.rs.fh": "With the side panel the action buttons leave the rows of the table and are all in the panel.",
+ "prefs.rs.v.off": "Off",
+ "prefs.rs.v.panel": "Side panel",
+ "rsm.title": "Overview",
+ "rsm.close": "Close overview"
 }

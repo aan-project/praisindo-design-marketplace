@@ -3,6 +3,7 @@
 // right-most, stored per table), TB-08 (bulk layer), TB-01, TB-02, TB-04, TB-05 (frozen first and action columns, table size), TB-09 (View + one text action + more),
 // MN-01, MN-02 (action menu), TB-03, DS-11 (pagination), BT-04 (icon buttons named), BT-05 (size md), CH-07 (count in the button), BD-01..BD-03, BD-13 (status Badge
 // from the central map), ES-01 + states (loading, error with Retry, empty, no result), DR-05 (danger dialog), DC-01 (Disclaimers), CD-08 (no Alert on open), MB-03, DS-03.
+// RSM-08: the Row summary is built in. With the preference on (My preferences > Row summary) the column Action is gone, a click on a row opens the panel with the facts and ALL the actions of the row (RSM-02, RSM-03, RSM-09: long data split into named facts).
 // States can be previewed with #/ex-list/loading, #/ex-list/error and #/ex-list/empty.
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { useRememberedValue } from '../../lib/listMemory';
@@ -18,6 +19,8 @@ import { Dialog } from '../../design-system/components/Modal';
 import { Pagination } from '../../design-system/components/Pagination';
 import { EmptyState, ErrorState, LoadingState, RetryButton } from '../../design-system/components/States';
 import { StatCards } from '../../design-system/components/Widgets';
+import { RowSummaryLayout, RowSummaryPanel } from '../../design-system/components/RowSummary';
+import { useRowSummary } from '../shared/useRowSummary';
 import { badgeProps } from '../../domain/badgeIcons';
 import { pgTarget } from '../../domain/nav';
 import { logActivity } from '../../domain/log/activityLog';
@@ -32,6 +35,7 @@ type Status = 'loading' | 'error' | 'ok';
 const COLS = { city: true, cat: true, limit: true, terms: false, status: true };
 type ColKey = keyof typeof COLS;
 const COL_LABEL: Record<ColKey, string> = { city: 'ex.f.city', cat: 'ex.f.cat', limit: 'ex.f.limit', terms: 'ex.f.terms', status: 'ex.f.status' };
+const TB_MORE = [{ k: 'export', icon: 'file_download', labelKey: 'tbl.export' }, { k: 'cols', icon: 'view_column', labelKey: 'tbl.colsT' }] as const;   // DT-23, RSM-03: the actions after the search in the compact toolbar
 const MENU = [{ k: 'edit', icon: 'edit', labelKey: 'ex.edit' }, { k: 'dup', icon: 'content_copy', labelKey: 'ex.dup' }, { k: 'del', icon: 'delete_outline', labelKey: 'ex.del', danger: true }] as const;
 
 export function ListPage({ preview }: { preview?: string }) {
@@ -48,12 +52,14 @@ export function ListPage({ preview }: { preview?: string }) {
   const [cols, setCols] = useState(() => loadCols('ex-suppliers', COLS));
   const [panel, setPanel] = useState<'' | 'filter' | 'cols'>(''), [menu, setMenu] = useState<MenuPos | null>(null), [del, setDel] = useState<string | null>(null);
   const allRef = useRef<HTMLInputElement>(null);
+  const R = useRowSummary(), { rs } = R;   // RSM-08: the Row summary
 
   const money = useMemo(() => new Intl.NumberFormat(localeOf(prefs.lang), { maximumFractionDigits: 0 }), [prefs.lang]);
   const ql = q.trim().toLowerCase();
   const rows = rowsAll.filter((s) => (stat === 'all' || s.status === stat) && (!fStatus || s.status === fStatus)
     && (!ql || String(field === 'id' ? s.id : field === 'city' ? s.city : s.name).toLowerCase().includes(ql)));
   const pages = Math.max(1, Math.ceil(rows.length / rpp)), pg = Math.min(page, pages), start = (pg - 1) * rpp, shown = rows.slice(start, start + rpp);
+  const picked = R.pickOf(rows);
   const fc = fStatus ? 1 : 0, ns = sel.size, allOn = rows.length > 0 && rows.every((s) => sel.has(s.id));
   useEffect(() => { if (allRef.current) allRef.current.indeterminate = ns > 0 && !allOn; });
   const setCol = (k: string, on: boolean) => { const n = { ...cols, [k]: on }; setCols(n); saveCols('ex-suppliers', n); };
@@ -75,12 +81,13 @@ export function ListPage({ preview }: { preview?: string }) {
       <Button icon="close" type="transparent" intent="neutral" aria={t('tbl.clearSel')} onClick={() => setSel(new Set())} />
     </div>) : null;
   const toolbar = (
-    <div className="tb">
+    <div className="tb" {...R.tb}>
       <SearchBar fields={fields} fv={field} q={q} id="exq" onField={setField} onQuery={(v) => { setQ(v); setPage(1); }} onClear={() => setQ('')} />
-      <Button label={t('tbl.adv')} count={fc} icon="filter_list" type="outlined" intent="neutral" onClick={() => setPanel('filter')} />
+      <Button label={R.cmp ? '' : t('tbl.adv')} aria={R.cmp ? t('tbl.adv') : undefined} count={fc} icon="filter_list" type="outlined" intent="neutral" onClick={() => setPanel('filter')} />
       <span className="sp"></span>
-      <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" onClick={() => toast(fill(t('ex.exported'), { n: rows.length }))} />
-      <Button icon="view_column" type="outlined" intent="neutral" aria={t('tbl.colsT')} onClick={() => setPanel('cols')} />
+      {R.cmp ? <><Button icon="more_vert" type="outlined" intent="neutral" aria={t('tbl.more')} testid="tb-more" onClick={(e) => R.mo.open(e, TB_MORE.length)} />{R.mo.menu(TB_MORE, (k) => (k === 'export' ? toast(fill(t('ex.exported'), { n: rows.length })) : setPanel('cols')))}</> : <>
+        <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" onClick={() => toast(fill(t('ex.exported'), { n: rows.length }))} />
+        <Button icon="view_column" type="outlined" intent="neutral" aria={t('tbl.colsT')} onClick={() => setPanel('cols')} /></>}
       {bulk}
     </div>);
   const visible = (Object.keys(COLS) as ColKey[]).filter((k) => cols[k]);
@@ -106,19 +113,19 @@ export function ListPage({ preview }: { preview?: string }) {
             <th className="ck"><input ref={allRef} type="checkbox" checked={allOn} aria-label={t('ex.selAll')} onChange={(e) => setSel(new Set(e.target.checked ? rows.map((s) => s.id) : []))} /></th>
             <th className="fl f2">{t('ex.f.name')}</th>
             {visible.map((k) => <th key={k} className={k === 'limit' || k === 'terms' ? 'num' : ''}>{t(COL_LABEL[k])}</th>)}
-            <th className="fr"><span className="sr-only">{t('ex.actions')}</span></th>
+            {rs ? null : <th className="fr"><span className="sr-only">{t('ex.actions')}</span></th>}
           </tr></thead>
           <tbody>
             {shown.map((s) => (
-              <tr key={s.id}>
+              <tr key={s.id} {...R.tr(s.id)}>
                 <td className="ck"><input type="checkbox" checked={sel.has(s.id)} aria-label={s.name} onChange={(e) => { const n = new Set(sel); if (e.target.checked) n.add(s.id); else n.delete(s.id); setSel(n); }} /></td>
                 <td className="fl f2"><div>{s.name}</div><div className="mut">{s.id}</div></td>
                 {visible.map((k) => cell(s, k))}
-                <td className="fr"><div className="acts">
+                {rs ? null : <td className="fr"><div className="acts">
                   <LinkButton label={t('tbl.view')} href={'#/ex-detail/' + s.id} type="transparent" size={tsz} />
                   <Button label={t('ex.order')} type="transparent" size={tsz} onClick={() => toast(fill(t('ex.done.order'), { id: s.id }))} />
                   <Button icon="more_vert" type="transparent" intent="neutral" size={tsz} aria={t('tbl.more')} onClick={(e: MouseEvent<HTMLButtonElement>) => setMenu(menuPos(s.id, e.currentTarget, MENU.length))} />
-                </div></td>
+                </div></td>}
               </tr>))}
           </tbody>
         </table>
@@ -127,12 +134,22 @@ export function ListPage({ preview }: { preview?: string }) {
         onPage={(v) => setPage(pgTarget(v, pg, pages))} onRpp={(n) => { setRpp(n); setPage(1); }} />
     </>);
 
+  /** The Row summary of a supplier (RSM-02, RSM-09): the columns of the table, each a short named fact, and EVERY action of the row (the main one filled, the others outlined, a destructive one danger). */
+  const rsPanel = picked ? (
+    <RowSummaryPanel reveal title={t('rsm.title')} closeLabel={t('rsm.close')} onClose={R.close} name={picked.name} sub={picked.id}
+      badges={<Badge label={t('ex.s.' + picked.status)} {...badgeProps('status', picked.status)} />}
+      items={[[t('ex.f.city'), picked.city], [t('ex.f.cat'), t('ex.cat.' + picked.cat)], [t('ex.f.limit'), money.format(picked.limit)], [t('ex.f.terms'), fill(t('ex.days'), { n: picked.terms })], [t('ex.f.status'), <Badge key="s" label={t('ex.s.' + picked.status)} {...badgeProps('status', picked.status)} />]]}
+      actions={<>
+        <LinkButton label={t('tbl.view')} href={'#/ex-detail/' + picked.id} size="md" cls="full" />
+        <Button label={t('ex.order')} type="outlined" intent="neutral" full size="md" onClick={() => toast(fill(t('ex.done.order'), { id: picked.id }))} testid="rs-order" />
+        {MENU.map((m) => <Button key={m.k} label={t(m.labelKey)} icon={m.icon} type="outlined" intent={'danger' in m && m.danger ? 'danger' : 'neutral'} full size="md" onClick={() => pick(m.k, picked.id)} testid={'rs-' + m.k} />)}
+      </>} />) : null;
   return (
     <>
       <PageHeader crumbs={[['#/home', t('nav.home')], ['#/ex-list', t('ex.list.t')]]} title={t('ex.list.t')} sub={t('ex.list.sub')}
         actions={<LinkButton label={t('ex.add')} icon="add" href="#/ex-form" />} />
       {status === 'ok' && rowsAll.length ? <StatCards items={stats} onStat={(k) => { setStat(k); setPage(1); }} /> : null}
-      <Card body={body} />
+      <RowSummaryLayout on={rs} panel={rsPanel}><Card body={body} /></RowSummaryLayout>
       <Disclaimers items={[t('ex.list.note')]} />
       {panel === 'cols' ? <ColumnsDrawer first={t('ex.f.name')} last={t('ex.actions')} cols={(Object.keys(COLS) as ColKey[]).map((k) => ({ k, label: t(COL_LABEL[k]) }))}
         state={cols} onToggle={setCol} onReset={() => { setCols(COLS); saveCols('ex-suppliers', COLS); }} onClose={() => setPanel('')} /> : null}

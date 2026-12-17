@@ -95,15 +95,21 @@ The ids are those of the Praisindo owner rules register (general rules only; pro
 **Guarded in Praisindo by** a unit test.
 
 ### CL-05
-**Rule.** The neutral borders of dark mode are soft: `--color-border-neutral-default` #222932, `--color-border-neutral-subtle` #1a1f26 and `--color-border-neutral-strong` #3d4652 (they are `DK.line`, `DK.lineS` and `DK.lineX` of `palette.ts`, CL-01); the light values and every intent border are unchanged. `--color-surface-neutral-tertiary` (the grey fill of a neutral button) is `DK.line`, so it follows.
+**Rule.** The neutral borders of dark mode are soft: `--color-border-neutral-default` #1b2128, `--color-border-neutral-subtle` #141920 and `--color-border-neutral-strong` #353e49 (they are `DK.line`, `DK.lineS` and `DK.lineX` of `palette.ts`, CL-01); the light values and every intent border are unchanged. `--color-surface-neutral-tertiary` (the grey fill of a neutral button) is `DK.line`, so it follows.
 **Meet.** Copy `palette.ts` and `buildTokens.ts` from the starter; never write a dark border colour by hand.
 **Check.** Open a card, a table and a field in dark mode: the borders are visible but not harsh.
 **Guarded in Praisindo by** a unit test.
 
 ### CL-06
-**Rule.** The fill of a field box in dark mode is darker than the card so it reads as a box: the token `--color-surface-neutral-field` is `DK.field` #10141a in dark and the same white as `--color-surface-neutral-primary` in light. `.inp` (text field, textarea, search field), `.sel`, `.combo`, `.otpd`, the checkbox box and the file drop zone (`.fdz`) use it as their background; a list, a popover, a card and a button keep `--color-surface-neutral-primary`.
+**Rule.** The fill of a field box in dark mode is darker than the card so it reads as a box: the token `--color-surface-neutral-field` is `DK.field` #0c1015 in dark and the same white as `--color-surface-neutral-primary` in light. `.inp` (text field, textarea, search field), `.sel`, `.combo`, `.otpd`, the checkbox box and the file drop zone (`.fdz`) use it as their background; a list, a popover, a card and a button keep `--color-surface-neutral-primary`.
 **Meet.** Use the classes of the design system for every field and checkbox; do not set a background on a field.
 **Check.** Open a form in dark mode: every field, the checkboxes and the drop zone are darker than the card around them.
+**Guarded in Praisindo by** a unit test.
+
+### CL-07
+**Rule.** The dark neutrals are the ones of the Praisindo mobile dark mode, easier on the eyes: `DK.card` #0f1318, `DK.raised` #161b22, `DK.field` #0c1015, `DK.line` #1b2128, `DK.lineS` #141920 and `DK.lineX` #353e49 in `palette.ts` (CL-01); `DK.page` #0b0e13, `DK.text` #e6e9ee and `DK.s1` to `DK.s4` do not change. Contrast on the card: main text 15.3:1, secondary 8.6:1, tertiary 6.0:1. The intent tokens are re-derived from the card (CL-02); light mode is untouched. CL-05 and CL-06 keep their intent; their hex values are the ones above.
+**Meet.** Copy `palette.ts` from the starter; never write a dark neutral by hand, and never go back to the old values (#151a21 card, #1e242d raised) without the owner's decision.
+**Check.** Open a card in dark mode: the surface is #0f1318 and the raised surface #161b22; the Design System page colours show the same values.
 **Guarded in Praisindo by** a unit test.
 
 ### LY-01

@@ -608,5 +608,14 @@
  "cp.pw": "kata sandi",
  "cp.email": "alamat email",
  "cp.phone": "nomor telepon",
- "cp.wa": "nomor WhatsApp"
+ "cp.wa": "nomor WhatsApp",
+ "prefs.rs.t": "Ringkasan baris",
+ "prefs.rs.l": "Detail dan aksi sebuah baris di samping tabel",
+ "prefs.rs.h": "Klik baris sebuah daftar untuk melihat detail dan aksinya di panel di samping tabel. Pilihan ini disimpan untuk Anda.",
+ "prefs.rs.f": "Tampilkan ringkasan baris",
+ "prefs.rs.fh": "Dengan panel samping, tombol aksi keluar dari baris tabel dan semuanya ada di panel.",
+ "prefs.rs.v.off": "Mati",
+ "prefs.rs.v.panel": "Panel samping",
+ "rsm.title": "Ringkasan",
+ "rsm.close": "Tutup ringkasan"
 }

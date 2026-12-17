@@ -4,6 +4,8 @@ import { STAT_LOOKS, KPI_LOOKS } from './tokens/cardLooks.js';
 const KEY = 'app.prefs';   // change to the application's namespace: the shared base
 /** The storage key of the preferences of the person who is signed in (rule PP-07): one key for each person, so what one person sets is never seen by another on the same device. */
 const mineKey = () => { const id = String(session?.email || session?.name || '').trim().toLowerCase(); return id ? KEY + '.u.' + id.replace(/[^a-z0-9]+/g, '_') : null; };
+/** The Row summary of the list tables (rule RSM-01): Off (default) or the side panel that holds the details and the actions of the row that was clicked. */
+export const ROW_SUMMARY = ['off', 'panel'];
 export const DEF = { mode: 'light', fs: 'regular', lang: 'en', sidebar: 'auto', table: 'md' };
 /** The look of the number cards in each place (rule PP-05): a place (slot) and the looks it can have, the first one is the default. The looks come from the registry (WG-14). */
 const STAT_IDS = STAT_LOOKS.map((l) => l.id), KPI_IDS = KPI_LOOKS.map((l) => l.id);
@@ -25,6 +27,7 @@ export const prefs = (brand) => {
   const it = ovr.items && typeof ovr.items === 'object' ? ovr.items : {};
   p.items = Object.fromEntries(PANEL_ITEMS.map((k) => [k, it[k] === 'toolbar' ? 'toolbar' : 'sidebar']));
   p.cards = resolveCards(ovr.cards);
+  p.rowSummary = ovr.rowSummary === 'panel' ? 'panel' : 'off';
   return p;
 };
 /** Reset to defaults (My Preferences): every personal override goes, the brand is untouched. */

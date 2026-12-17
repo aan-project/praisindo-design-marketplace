@@ -1,4 +1,4 @@
-# List pages: table, toolbar, pagination, board (Praisindo DS v2.204.0, skill v2.204.0)
+# List pages: table, toolbar, pagination, board (Praisindo DS v2.212.1, skill v2.212.0)
 
 The ids are those of the Praisindo owner rules register (general rules only; product-domain rules are not in the skill). Every rule is permanent: do not change, loosen or re-interpret it; a need for something else goes to "Rule proposals" in `docs/design-system/new-components.md`. Examples in brackets name pages of the Praisindo reference application; apply the rule to the equivalent page of your product.
 
@@ -233,7 +233,7 @@ The bulk layer sits INSIDE `.tb` (it covers the toolbar while rows are selected)
 ### DT-23
 **Rule.** The toolbar of a table on a detail page is one row, never wrapped. In the wide column of a detail page (the toolbar is narrower than 760px) the order is: the search combo at its usual size (narrowed only when the row has no room), the Advanced filter as an ICON-ONLY button (`filter_list`, aria-label, with the count of filters in use), a spacer, and at the far RIGHT one "More actions" button (`more_vert`) whose menu holds Export (when the table has it) and Show / hide columns. Wider than 760px the toolbar is the full one: search, Advanced filter with its label, Export, Show / hide columns.
 **Meet.** Use a hook that measures the toolbar (`useToolbarMore`, a ResizeObserver with the 760px limit) and an action menu; do not wrap the buttons.
-**Check.** Open a detail page table at 1440px (three panels): one row, filter icon only, More menu at the far right with Export and Show / hide columns.
+**Check.** Open a detail page table at 1440px (three panels): one row, filter icon only, More menu at the far right with Export and Show / hide columns. Amended (RSM-03, RSM-04): the toolbar is also this compact form whenever the Row summary is on, at any width; the search combo never has a fixed width (`.tb>.combo{flex:100 1 200px}`: it shrinks first), so no toolbar of a list wraps at any width.
 **Guarded in Praisindo by** a unit test.
 
 ### DT-24
@@ -265,3 +265,61 @@ The bulk layer sits INSIDE `.tb` (it covers the toolbar while rows are selected)
 **Meet.** Keep the state of a list page (tab, search, filters, sort, page, view) with `useRemembered(key, init)` or `useRememberedValue(key, init)` instead of `useState`; the example `features/examples/ListPage.tsx` does it.
 **Check.** On a list page choose another tab, open a row, press Back: the same tab and filters are there.
 **Guarded in Praisindo by** a unit test and a browser test.
+
+## Row summary (RSM-01 to RSM-09)
+
+The panel at the right of a list table that opens when a row is clicked. It is a DEFAULT of every project (RSM-08): the starters carry it (`design-system/components/RowSummary.tsx`, `features/shared/useRowSummary.ts` and `useToolbarMore.tsx`, `73-row-summary.css`, the preference in My preferences, an example on the Design System page and on the list example page).
+
+### RSM-01
+**Rule.** My preferences has a link "Row summary" (a list link like Panel items: icon tile, title, one-line description) that opens a second drawer with Back (DR-03): a short note and ONE field, a Select "Show row summary" with Off (default) and Side panel. The choice is stored per person (PP-07) and holds for every list page; Reset to defaults sets it Off.
+**Meet.** Use `ROW_SUMMARY`, `RowSummaryPref` and `prefs.rowSummary` of `prefsModel.ts` and `RowSummaryDrawer` of `PrefsDrawer.tsx`; do not invent another switch.
+**Check.** Open My preferences: the Row summary link is first among the links; the choice is kept after a reload; Reset sets Off.
+**Guarded in Praisindo by** a unit test.
+
+### RSM-02
+**Rule.** With the Row summary on, a click on a row of a list table (not on a control in it: checkbox, link, a name that opens a card, a button) or Enter on a focused row opens the panel `RowSummaryPanel` at the right of the table, beside it and not over it: the name and the id of the row, its badges, a list of label and value and ALL the actions of the row stacked at full width, the main action first and filled, then View, then the other actions (the row menu too) outlined, a destructive one danger; only the actions the role has. The column Action is not drawn, the open row is highlighted (`.rs-on`), a click on another row changes the panel, Close or Escape closes it, and a row that leaves the list (filter, page) closes it. Off, nothing changes. A Kanban view has no Row summary.
+**Meet.** The page calls `useRowSummary()`, puts `R.tb` on its `.tb`, `{...R.tr(id)}` on each row, draws the Action column only when `!R.rs`, and returns `<RowSummaryLayout on={R.rs} panel={panel}>` around the card or the table.
+**Check.** Turn the preference on, click a row: the panel opens, the column Action is gone; Escape closes it.
+**Guarded in Praisindo by** a browser test.
+
+### RSM-03
+**Rule.** While the Row summary is on, the toolbar of the table is always the compact form of DT-23, at any width: the search combo fills the row, the Advanced filter is an icon-only button with its count, and at the far right one button More actions (`more_vert`) with Export (when the role has it) and Show / hide columns.
+**Meet.** `const cmp = R.cmp` (Row summary on, or the toolbar is narrow): label `''` and `aria` on the filter button, the More button and `R.mo.menu(...)` instead of Export and columns.
+**Check.** With the preference on, the toolbar is one row with a filter icon and a More button.
+**Guarded in Praisindo by** a browser test.
+
+### RSM-04
+**Rule.** The toolbar of a table is ONE row at any width (DT-23 for every list page): the search combo has no fixed width (basis 520px in the Praisindo list pages, it shrinks first down to 200px), the other buttons keep their size, nothing wraps; under 760px the compact form of DT-23 applies. It is done in the style of the toolbar (`.tb>.combo{flex:100 1 200px;width:auto;min-width:200px}.tb>.btn{flex:none}` in `08-drawer.css`), so it holds for every `.tb` without a class.
+**Meet.** Do not set a width on the search combo of a toolbar; use the stylesheet of the starter as it is.
+**Check.** Narrow the window: the toolbar stays one row.
+**Guarded in Praisindo by** a browser test.
+
+### RSM-05
+**Rule.** The card of the Row summary fits the screen: it is never taller than the window (sticky under the top, maximum height the window minus 32px, set by `RowSummaryPanel`); there is no title bar: the name of the row (with its id, kind and badges) is the header of the card, with a small Close button at the right and a border below; the whole card scrolls (name, facts and actions together: no sticky header, no footer). Under 1100px the card is under the table.
+**Meet.** Pass `name`, `sub`, `badges`, `items`, `actions` to `RowSummaryPanel`; do not add a title or a footer.
+**Check.** A tall panel scrolls as a whole; the header is the name, with the Close button.
+**Guarded in Praisindo by** a browser test.
+
+### RSM-06
+**Rule.** The sub-views that My preferences opens by a link (Panel items, Stat view, KPI view, Row summary) have no Apply / Done button: each choice is kept at once and the back arrow returns to My preferences.
+**Meet.** Do not give a drawer opened by a link a footer; setting the value is saved at once.
+**Check.** Open Row summary from My preferences: there is no Done button; Back returns.
+**Guarded in Praisindo by** a browser test.
+
+### RSM-07
+**Rule.** The Row summary is on EVERY list table that has an Action column, not only the first one: every list page of the project and every shared list table component (give it a `summary` render prop). The behaviour is the one of RSM-02 to RSM-06: the column Action is gone, a click on a row opens the panel with the name of the row as its header, the facts of the row as named items (the columns of the table) and EVERY action of the row stacked at full width, the toolbar is compact, Escape and Close close it, the panel closes when its row leaves the list. Off, nothing changes.
+**Meet.** Build every list page of the project the way of `features/examples/ListPage.tsx` (React) or `pages/examples/list.html` (HTML).
+**Check.** Turn the preference on and open each list page of the project: none has a column Action.
+**Guarded in Praisindo by** a browser test.
+
+### RSM-08
+**Rule.** The Row summary is a default of every project built or migrated with this skill: the starters carry the preference (Off by default, RSM-01), the components, the hook and a live example on the Design System page, and every list table of the project that has an Action column is built with it from the first version. A list table without it needs a reason in the new-components log (for example a table that is only a sub-table of a card or of a detail page).
+**Meet.** In a new project keep the files of the starter (`RowSummary.tsx`, `useRowSummary.ts`, `useToolbarMore.tsx`, `73-row-summary.css`, the drawer); in a migration give each migrated list table its panel in the same piece of work.
+**Check.** `grep` the list pages: each has `useRowSummary` and `RowSummaryLayout`, or an entry in the new-components log; the Design System page has the Row summary page.
+**Guarded in Praisindo by** a unit test.
+
+### RSM-09
+**Rule.** Take the initiative to split data that is too long for one line: in the Row summary panel and in every other list of facts (`DetailList`, a card of facts, a drawer summary) a long or compound value (a recommendation with its options, an amount with its basis, a due date with the time left, a text with several parts) is not poured into one value; split it into short facts, each with a name that says what it is (Recommendation, Score, Options, Estimated amount, Basis, Due date, Time left), without waiting to be asked. The facts of the Row summary are the columns of the table, a long one split as above.
+**Meet.** For each panel read every column value: if it holds more than one idea, make one item per idea with its own label (and its own dictionary key in both languages).
+**Check.** No value of a panel is a sentence with parts; every item reads as one short fact.
+**Guarded in Praisindo by** a unit test.

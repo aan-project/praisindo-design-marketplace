@@ -1,7 +1,8 @@
 // Design System page: Table. The activity-log, list-row and rule-table sections of the Praisindo page are product specific and are not part of the starter.
 import { Fragment, type ReactNode } from 'react';
 import { Badge } from '../../design-system/components/Badge';
-import { Button } from '../../design-system/components/Button';
+import { Button, LinkButton } from '../../design-system/components/Button';
+import { RowSummaryLayout, RowSummaryPanel } from '../../design-system/components/RowSummary';
 import { DetailRow } from '../../design-system/components/Card';
 import { Pagination } from '../../design-system/components/Pagination';
 import { ProductLogo } from '../../design-system/components/ProductLogo';
@@ -49,6 +50,17 @@ export function TablesSection() {
           rows={<>{[false, true].map((o) => <Fragment key={String(o)}>
             <tr><td className="srx-c"><Button icon={o ? 'expand_less' : 'expand_more'} type="transparent" intent="neutral" size="sm" aria={o ? B('Hide details', 'Sembunyikan rincian') : B('Show details', 'Tampilkan rincian')} expanded={o} controls={'dsx-' + o} /></td><td><span className="fw6">{o ? 'Sam Rivera' : 'Alex Morgan'}</span></td><td><Badge label={B('New', 'Baru')} {...badgeProps('status', 'new')} /></td></tr>
             {o ? <tr id="dsx-true" className="srx-d"><td colSpan={3}><div className="srbm"><DetailRow label={B('Reason', 'Alasan')}>{B('The reason of this row.', 'Alasan baris ini.')}</DetailRow></div></td></tr> : null}</Fragment>)}</>} />
+      </DsDemo>
+      <DsTo p="row-summary" />
+      <DsDemo label={B('The table and the panel of the clicked row; the table has no Action column', 'Tabel dan panel baris yang diklik; tabel tanpa kolom Action') + ' · RowSummaryLayout · RowSummaryPanel'}>
+        <div style={sty('flex:1 1 100%;min-width:0')}><RowSummaryLayout panel={
+          <RowSummaryPanel title={B('Overview', 'Ringkasan')} closeLabel={B('Close overview', 'Tutup ringkasan')} onClose={() => undefined} name={SAMPLE[1]![0]} sub={B('Item 2', 'Butir 2')}
+            badges={<Badge label={SAMPLE[1]![2].replace('_', ' ')} {...badgeProps('status', SAMPLE[1]![2])} />}
+            items={[[B('Name', 'Nama'), SAMPLE[1]![0]], [B('Type', 'Jenis'), SAMPLE[1]![1]], [B('Score', 'Skor'), String(SAMPLE[1]![3])]]}
+            actions={<><LinkButton label={B('View', 'Lihat')} href="#/design/row-summary" size="sm" cls="full" /><Button label={B('Edit', 'Ubah')} type="outlined" intent="neutral" full size="sm" /><Button label={B('Delete', 'Hapus')} type="outlined" intent="danger" full size="sm" /></>} />}>
+          <Table minW={320} head={<><th>{B('Name', 'Nama')}</th><th>{B('Status', 'Status')}</th></>}
+            rows={SAMPLE.slice(0, 3).map(([n, , st], i) => <tr key={n} className={i === 1 ? 'rs-on' : undefined}><td>{n}</td><td><Badge label={st.replace('_', ' ')} {...badgeProps('status', st)} /></td></tr>)} />
+        </RowSummaryLayout></div>
       </DsDemo>
       <DsTo p="pagination" />
       <DsDemo label={B('Pagination', 'Paginasi') + ' · Pagination'}><div style={{ width: '100%' }}><Pagination total={200} start={90} shown={10} pages={20} page={10} rpp={10} size="md" /></div></DsDemo>

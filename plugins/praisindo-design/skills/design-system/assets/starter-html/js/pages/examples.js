@@ -5,6 +5,7 @@
 import { logActivity } from '../activityLog.js';
 import { productName, userName } from '../profile.js';
 import { lang, state, t } from '../shell.js';
+import { prefs } from '../prefs.js';
 
 const cache = {};
 const load = (page, l) => cache[page + l] || (cache[page + l] = fetch(new URL(`../../pages/examples/${page}.${l}.html`, import.meta.url)).then((r) => r.text()));
@@ -36,6 +37,11 @@ function mount(main, page, html, first) {
   show(first);
 
   const click = (e) => {
+    // The Row summary of the list example (rules RSM-02, RSM-08): with the preference on, a click on a row (not on a control in it) opens the panel, Close or Escape closes it. The reference shows the panel of the first row.
+    if (page === 'list' && main.querySelector('[data-rs]')) {
+      if (e.target.closest('[data-testid="row-summary-close"]')) { e.preventDefault(); show('rs'); return; }
+      const row = e.target.closest('tr[data-rs]'); if (row && !e.target.closest('input, button, a, label') && !main.querySelector('[data-testid="row-summary"]')) { show('rs-open'); return; }
+    }
     const el = e.target.closest('[data-ex], button, a, .scrim'); if (!el) return;
     const mv = el.closest('[data-ex-main]');   // the layout toggle, the steps and Back / Next of the stepper form (DK-24): another state of the page
     if (mv) { e.preventDefault(); show(mv.dataset.exMain); return; }
@@ -51,6 +57,7 @@ function mount(main, page, html, first) {
   };
   const key = (e) => {
     if (e.key === 'Escape' && ov) { closeOv(); return; }
+    if (e.key === 'Escape' && main.querySelector('[data-testid="row-summary"]')) { show('rs'); return; }
     const pop = ov?.querySelector('.pop'); if (!pop || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
     const items = [...pop.querySelectorAll('button:not([disabled])')], i = items.indexOf(document.activeElement);
     const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
@@ -66,7 +73,7 @@ const render = (page) => async (main) => {
   main.innerHTML = '';
   const html = await load(page, lang());
   if (state.page.route !== route) return;
-  off = mount(main, page, html, page === 'list' && ['empty', 'error', 'loading'].includes(arg) ? arg : 'default');
+  off = mount(main, page, html, page === 'list' && ['empty', 'error', 'loading'].includes(arg) ? arg : page === 'list' && prefs(state.brand).rowSummary === 'panel' ? 'rs' : 'default');   // RSM-08: the Row summary is on when the person chose it
 };
 export const renderExList = render('list');
 export const renderExForm = render('form');

@@ -6,7 +6,7 @@ This file is the SUMMARY. The full text of every general rule of the Praisindo o
 |---|---|---|
 | `rules-fondasi.md` | tokens, colour, type, grid 4px, accessibility, code, process (TH, CL, LY, AX, CODE, PR, BG-07) | all |
 | `rules-shell.md` | shell, sidebar, navigation, mobile, branding, notifications (AV, SB, NV, MB, BK, NT, HM, BR) | all |
-| `rules-tabel.md` | list page pattern, toolbar, table, columns drawer, pagination, board (TB, DS-11, KB) | ListPage |
+| `rules-tabel.md` | list page pattern, toolbar, table, columns drawer, pagination, board, Row summary (TB, DS-11, KB, RSM) | ListPage |
 | `rules-tombol.md` | button hierarchy, icon side, Apply, footer order, segmented toggle (BT, TG, BN, CH-07) | all |
 | `rules-form.md` | required `*` / optional, info icon criteria with examples, form behaviour, fields (FM, SN) | FormPage |
 | `rules-komponen.md` | notes as Alerts, card padding, class names, long form jump rail, list pages, sidebar search and label, action row, font weight, component fixes, the Select list, field popovers, native dates, sortable tables, text keys (CD-21..23, DK-21, DK-22, SB-34, SQ, PP-02, FW, CP, SL, FP, TB-25, TB-26, TX-01) | all |

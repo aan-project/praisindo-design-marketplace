@@ -66,9 +66,9 @@ Defaults shown with the default brand (`#007bff`). Intents with generated ramps:
 | Token | Light | Dark |
 |---|---|---|
 | `--color-background-neutral-page` | #fcfcfc | #0b0e13 |
-| `--color-background-neutral-default` | #ffffff | #151a21 |
-| `--color-surface-neutral-primary` | #ffffff | #151a21 |
-| `--color-surface-neutral-secondary` | #f7f7f7 | #1e242d |
+| `--color-background-neutral-default` | #ffffff | #0f1318 |
+| `--color-surface-neutral-primary` | #ffffff | #0f1318 |
+| `--color-surface-neutral-secondary` | #f7f7f7 | #161b22 |
 | `--color-surface-neutral-tertiary` | #dedede | #2d3540 |
 
 #### Neutral: foreground and border
@@ -81,8 +81,8 @@ Defaults shown with the default brand (`#007bff`). Intents with generated ramps:
 | `--color-text-tertiary` | #979797 | #8a93a1 |
 | `--color-text-secondary` | #5c5c5c | #aab1bd |
 | `--color-text-white` | #ffffff | #ffffff |
-| `--color-text-black` | #121212 | #151a21 |
-| `--color-border-neutral-subtle` | #efefef | #222932 |
+| `--color-text-black` | #121212 | #0f1318 |
+| `--color-border-neutral-subtle` | #efefef | #1b2128 |
 | `--color-border-neutral-default` | #eaeaea | #2d3540 |
 | `--color-border-neutral-strong` | #dedede | #5b6574 |
 
@@ -541,8 +541,8 @@ Names changed in DS 2.76 (components, classes) and DS 2.79 (custom properties). 
 | Custom properties | `--color-text-*` (neutral text), `--ff`, `--fw-shift`, `--page-pad`, `--color-scrim`, `--int-*`, `--card-gap`, `--drawer-pad`, `--hero-*`, `--dlg-*`, `--frozen-r`, `--tbl-*`, `--seg-*`, `--ring-*`, `--sign-glow`. | DS-26 |
 
 ## Changes in DS 2.185.0 to 2.193.1
-- Dark neutral borders: `--color-border-neutral-default` #222932, `-subtle` #1a1f26, `-strong` #3d4652 (CL-05). `--color-surface-neutral-tertiary` follows to #222932.
-- New token `--color-surface-neutral-field` (white in light, #10141a in dark), the background of every field box, checkbox and file drop zone (CL-06).
+- Dark neutral borders: `--color-border-neutral-default` #1b2128, `-subtle` #141920, `-strong` #353e49 (CL-05). `--color-surface-neutral-tertiary` follows to #1b2128.
+- New token `--color-surface-neutral-field` (white in light, #0c1015 in dark), the background of every field box, checkbox and file drop zone (CL-06).
 - New tokens `--color-icon-<intent>` and `--color-icon-neutral` (3.5:1 on the soft tile, IC-02); `.i-<intent>` sets `--int-ic`; icons on tiles use `var(--int-ic,var(--int-def))`.
 - New components: `DrawerSummary` (`.dsum`, DR-14) and `PlanCard` (`.plc`, DR-15, `fixed` for the read-only look); both are in `08-drawer.css` and in the React starter.
 - Stat cards of a detail page are 220px (DT-21): `10-customer-360-three-panels.css`.
