@@ -287,6 +287,12 @@ Example page: `features/examples/DetailPage.tsx` (React) and `pages/examples/det
 **Check.** A DetailList in a card has 16px around it, not 32px.
 **Guarded in Praisindo by** a unit test.
 
+### DL-05
+**Rule.** A `DetailItem` whose datum is not familiar, or needs explaining to be read right (a score, a ratio, a market or bank term, a computed figure), has an info icon on its label, with one or two plain sentences in every language of the product; a plain datum (date, name, id, contact) has none. Explain on the agent's own initiative, without being asked.
+**Meet.** React: `<DetailItem label=... hint=...>` (the icon is `InfoTooltip`); do not put an icon in the value. HTML: put the tooltip button of the starter on the label.
+**Check.** Open every detail list: each less familiar label has the info icon and its text is true for the data.
+**Guarded in Praisindo by** a unit test.
+
 ### WG-04
 **Rule.** The cards that show one number, the KPI card and the stat card (and their variants: icon, ring, solid, compact, with a sparkline or with a footer band), are components and not widgets: on the Design page each has a page of its own, Stat cards and KPI cards (two pages), in Components. A widget is a card that shows data as a chart or a share (line, area, bars, donut, gauge, progress list, ring list) and stays on the page Widgets.
 **Meet.** Group the number cards apart from the chart widgets in the Design page and in the code; do not call a number card a widget.

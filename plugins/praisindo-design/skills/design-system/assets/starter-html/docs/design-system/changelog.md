@@ -4,6 +4,7 @@ One line per change, newest first, format `- **MAJOR.MINOR.PATCH** (date) text` 
 
 The history below is the design system's own, one condensed line per version (1.53.0 to 2.172.0, then one line per update). Add the project's updates above it, newest first.
 
+- **2.213.0** (2026-12-18) Synchronised with DS 2.213.0: `DetailItem` has the prop `hint` (an info icon on the label of a less familiar datum, DL-05). The HTML starter gets no code change: put its tooltip button on the label.
 - **2.212.0** (2026-12-17) Synchronised with DS 2.212.1: CSS `73-row-summary.css`, `08-drawer.css` and `index.css`; the preference Row summary in My preferences (`js/prefs.js`, `js/shell.js`, no Done button in the sub-views, RSM-06) and its texts; the list example page has the states `rs` and `rs-open` (the panel of the first row, `js/pages/examples.js`); the Design pages (en, id) have the Row summary page; dark neutrals as CL-07 (`js/tokens/palette.js`).
 - **2.210.0** (2026-12-16) Synchronised with DS 2.210.0: CSS `07-layout.css` (the avatar picture and the dot, DOT-01 to DOT-03) and `19-opportunity-detail-customer-panel-left-o.css` (`.od-sl`); the HTML starter draws no dots of its own.
 - **2.193.1** (2026-11-26) Design pages of both starters regenerated for DS 2.193.0: new pages Drawer summary (DR-14) and Plan card (DR-15) with the read-only `fixed` card, the Field fill swatch in the dark palette; 58 pages in the snapshots of starter HTML; compare-ds: CSS identical, Design page 91.3% (HTML) and 91.9% (React); skill-only patch.
