@@ -377,6 +377,12 @@ Example page: `features/examples/DetailPage.tsx` (React) and `pages/examples/det
 **Check.** Open a detail page: each card of the tab has its title in its own header.
 **Guarded in Praisindo by** a unit test.
 
+### CD-34
+**Rule.** On a form step the text of a card starts one card padding (16px) under the header, never with a second gap on top of it: the gap of the step stack is between cards only. A table inside the padded body of such a card keeps the box of the design system table (1px border, card radius), has the class `dtbl`, follows the table size of the user and freezes its name column (the number column stays in front of it and scrolls under it).
+**Meet.** Copy `52-login.css` from the starter; inside the card body write `<div class="tw t-..."><table class="dtbl nosel">` and give the name cells `fl`.
+**Check.** Open a form step with a card: the helper text is 16px under the header; a table in it has a border and rounded corners, and its name column stays when the table scrolls sideways.
+**Guarded in Praisindo by** an end-to-end test.
+
 ### WG-16
 **Rule.** EVERY KPI card is the ICON CARD (the plain KPI card is gone): an icon tile (`IconTile`, the soft tile of its intent; the `icon` prop or the icon of its intent like a stat card), then the label and the number under it, and under them, only when there is something to say, the change as coloured text with its arrow, sign and number and NO badge background (green up, red down, WG-01, WG-08) followed by the note, which names the period it is compared with ("vs last month") or says what the number counts; a sparkline goes last. The icon sits at the RIGHT of the label and the number; when the card is narrower than 180px it becomes small (28px tile, 16px glyph) at the TOP LEFT, above the label (a container query on the card). The gap between the parts is 8px. The note is one line, cut with an ellipsis, and its whole text is its title. It is the look `card` of `KPI` (the class `.kpi.kpi-dl`), not a new component; Compact and Trend are unchanged.
 **Meet.** Use `KPI` with `icon`, `delta` and `note`; copy `42-widgets.css` from the starter. Do not build a KPI card by hand and do not put the change in a badge.

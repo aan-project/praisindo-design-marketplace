@@ -807,7 +807,7 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | DT-24 | (2.193.1 sync) | detail page size 5 | U | ya |
 | CL-05 | (2.193.1 sync) | softer dark borders | U | ya |
 | CL-06 | (2.193.1 sync) | darker field fill in dark | U | ya |
-| CL-07 | (2.203.0 sync) | dark neutrals like the mobile app (cancelled 2026-12-03, superseded by CL-05) | X | tidak |
+| CL-07 | (2.212.0 sync) | dark neutrals like the mobile app (reinstated 2026-12-16 by the owner) | U | ya |
 | AS-01 | (2.203.0 sync) | My Tasks and task status (Kora domain) | D | tidak |
 | AS-02 | (2.203.0 sync) | My Tasks and task status (Kora domain) | D | tidak |
 | AS-03 | (2.203.0 sync) | My Tasks and task status (Kora domain) | D | tidak |
@@ -828,6 +828,7 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | FZ-08 | (2.203.0 sync) | Rest period after an outcome (Kora domain) | D | tidak |
 | FZ-09 | (2.203.0 sync) | Rest period after an outcome (Kora domain) | D | tidak |
 | CD-33 | (2.204.0 sync) | title of a card of a tab is inside the card on detail pages (replaces CD-32) | U | ya |
+| CD-34 | (2.213.1 sync) | card of a form step: one card padding under the header, table inside keeps the DS table box and freezes the name column | U | ya |
 | RL-10 | (2.207.0 sync) | Branch Manager does not work tasks (Kora domain) | D | tidak |
 | NT-05 | (2.207.0 sync) | who gets which notification (Kora domain) | D | tidak |
 | HO-01 | (2.207.0 sync) | task handover when an RM is away (Kora domain) | D | tidak |
@@ -853,3 +854,14 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | FZ-12 | (2.210.0 sync) | product domain: rest period page | D | tidak |
 | FZ-13 | (2.210.0 sync) | product domain: rest period page | D | tidak |
 | FZ-14 | (2.210.0 sync) | product domain: rest period page | D | tidak |
+| RSM-01 | (2.212.0 sync) | the Row summary preference in My preferences, Off by default | U | ya |
+| RSM-02 | (2.212.0 sync) | the panel of the clicked row with all its actions | U | ya |
+| RSM-03 | (2.212.0 sync) | compact toolbar while the Row summary is on | U | ya |
+| RSM-04 | (2.212.0 sync) | toolbar one row at any width, search combo without fixed width | U | ya |
+| RSM-05 | (2.212.0 sync) | the card fits the screen, the name is the header | U | ya |
+| RSM-06 | (2.212.0 sync) | sub-views opened by a link have no Done button | U | ya |
+| RSM-07 | (2.212.0 sync) | the Row summary on every list table with an Action column | U | ya |
+| RSM-08 | (2.212.0 sync) | the Row summary is a default of every project | U | ya |
+| DL-05 | (2.213.0 sync) | info icon on the label of a less familiar datum in a detail list | U | ya |
+| DR-16 | (2.213.0 sync) | the Reschedule task drawer is size md (product screen) | D | tidak |
+| RSM-09 | (2.212.0 sync) | split long data into named facts on the agent initiative | U | ya |

@@ -2,6 +2,7 @@
 
 One line per release, newest first.
 
+- **2.213.1** (2026-12-28) Sinkron DS 2.213.1: kartu di langkah form berjarak 16px di bawah header (tidak dobel) dan tabel di dalamnya memakai kotak tabel design system (CD-34; 415 aturan umum); patch 52-login.css di kedua starter
 - **2.213.0** (2026-12-18) Sinkron DS 2.213.0: ikon info pada label DetailItem untuk data yang kurang familiar (prop hint, DL-05)
 - **2.212.0** (2026-12-17) Sinkron DS 2.212.1: Row summary jadi default setiap proyek (RSM-01..09: panel di kanan tabel daftar dengan fakta dan semua aksi baris, aturan inisiatif memecah data panjang menjadi fakta bernama, toolbar satu baris di semua lebar, drawer tanpa tombol Done; komponen RowSummary, hook useRowSummary dan useToolbarMore, preferensi Row summary di My preferences, contoh di halaman daftar dan halaman Design System kedua starter) dan warna dark mode kembali ke nilai aplikasi mobile (CL-07 diberlakukan lagi)
 - **2.210.0** (2026-12-16) Sinkron DS 2.210.0: avatar gambar untuk orang organisasi dan inisial untuk nasabah (PIC-01..03: `Avatar`, `avatarOf`, 80 gambar, kredit CC BY 4.0) dan titik yang menggambar setiap " · " (DOT-01..03: `DotText`, `dots()`, `kr-d`); `DetailLayout sideLast`; PC-04 dan EX-06 menyebut avatar; aturan DK-34..36 dan FZ-10..14 khusus produk tidak masuk skill (403 aturan umum); kedua starter: CSS, komponen, gambar; tsc dan vite build starter React ok; compare-ds dan Design page starter belum dibuat ulang
