@@ -71,6 +71,8 @@ export function PrefsDrawer({ onClose }: { onClose: () => void }) {
       <Alert intent="info" text={t('prefs.noteG')} />
       <SegmentedControl id="pf-fs" label={t('prefs.fs')} val={prefs.fs} onChange={(v) => setPref('fs', v as 'small' | 'regular' | 'large')} items={(['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)] as const)} full />
       <SegmentedControl id="pf-tbl" label={t('prefs.table')} val={prefs.table} onChange={(v) => setPref('table', v as 'sm' | 'md' | 'lg')} items={(['sm', 'md', 'lg'] as const).map((v) => [v, t('size.' + v)] as const)} full />
+      <SegmentedControl id="pf-pt" label={t('prefs.pt.t')} val={prefs.pageTabs} onChange={(v) => setPref('pageTabs', v as 'off' | 'on')} items={(['off', 'on'] as const).map((v) => [v, t('prefs.pt.v.' + v)] as const)} full />
+      <p className="mut">{t('prefs.pt.h')}</p>
       {/* the only row of the drawer that is a link: it opens the second drawer; it sits last, under the choices */}
       <div className="prefs-links">
       <a className="li prefs-link" href="#" role="button" data-testid="prefs-rows-open" onClick={(e) => { e.preventDefault(); setRows(true); }}>

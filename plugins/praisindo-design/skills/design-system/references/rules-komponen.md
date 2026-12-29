@@ -405,3 +405,18 @@ General rules added after the owner revisions of 2026-11-11 and 2026-11-12: note
 **Meet.** Every line with parts goes through DOT-01.
 **Check.** Open the screens of the product: no " · " is visible as a character.
 **Guarded in Praisindo by** an automatic browser test.
+
+### PT-01
+**Rule.** My Preferences has "Page tabs" (Tab halaman) as a segmented Off / On directly under Table size, without a drop-down and without a second drawer; Off by default, saved per person; the hint says the limit of 8 and that it is for tablet and desktop.
+**Meet.** Use the starter's `PrefsDrawer` and the preference `pageTabs`; do not add a second switch elsewhere.
+**Check.** Open My preferences: Off is chosen; choose On, sign in as another person: that person still has Off.
+
+### PT-02
+**Rule.** With Page tabs on, every page that is opened stays as a tab in a bar (`WorkspaceTabs`) at the top of the main column, under the topbar or the toolbar, on the white surface; Home is first and cannot be closed; 8 tabs at most, the oldest closes first; a tab is a link with a close button; the tab menu closes this page, the others or all; one tab per record; kept per person for the browser session; not on a phone.
+**Meet.** Use `WorkspaceTabs` with `useWorkspaceTabs` (React) or `js/workspacetabs.js` (HTML) and `74-workspace-tabs.css`; do not build another bar. It is not `Tabs`, which switches views of one object.
+**Check.** Turn it on, open nine pages: eight tabs stay and Home is still first; narrow the window to a phone: the bar is gone.
+
+### PT-03
+**Rule.** The tab of a page with input that is not saved shows a dot, and closing that page from the tab bar asks first (the dialog of DR-06, or the question of the page itself); a tab does not keep the input of a page that was left.
+**Meet.** A form page reports it with `useReportDirty(dirty)` (the starter's `FormShell` does). In the HTML starter the forms of the product add the dot and the question themselves.
+**Check.** Type in a form, then close its tab: a question appears; choose to stay and the input is still there.

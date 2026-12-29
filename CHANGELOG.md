@@ -2,6 +2,7 @@
 
 One line per release, newest first.
 
+- **2.215.0** (2026-12-29) Sinkron DS 2.215.0: Tab halaman (WorkspaceTabs, pilihan Off / On di My preferences, maksimal 8 tab) di kedua starter (PT-01 sampai PT-03); teks memakai kata yang mudah dipahami (PW-01); CSS pengalih peran demo dibuang.
 - **2.213.1** (2026-12-28) Sinkron DS 2.213.1: kartu di langkah form berjarak 16px di bawah header (tidak dobel) dan tabel di dalamnya memakai kotak tabel design system (CD-34; 415 aturan umum); patch 52-login.css di kedua starter
 - **2.213.0** (2026-12-18) Sinkron DS 2.213.0: ikon info pada label DetailItem untuk data yang kurang familiar (prop hint, DL-05)
 - **2.212.0** (2026-12-17) Sinkron DS 2.212.1: Row summary jadi default setiap proyek (RSM-01..09: panel di kanan tabel daftar dengan fakta dan semua aksi baris, aturan inisiatif memecah data panjang menjadi fakta bernama, toolbar satu baris di semua lebar, drawer tanpa tombol Done; komponen RowSummary, hook useRowSummary dan useToolbarMore, preferensi Row summary di My preferences, contoh di halaman daftar dan halaman Design System kedua starter) dan warna dark mode kembali ke nilai aplikasi mobile (CL-07 diberlakukan lagi)

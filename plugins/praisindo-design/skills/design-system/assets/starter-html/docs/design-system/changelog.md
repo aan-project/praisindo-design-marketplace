@@ -4,6 +4,8 @@ One line per change, newest first, format `- **MAJOR.MINOR.PATCH** (date) text` 
 
 The history below is the design system's own, one condensed line per version (1.53.0 to 2.172.0, then one line per update). Add the project's updates above it, newest first.
 
+- **2.215.0** (2026-12-29) Texts use words the user understands (PW-01); the styles of the demo role switcher are removed.
+- **2.214.0** (2026-12-28) Page tabs: `WorkspaceTabs` and the preference Off / On in My preferences (PT-01 to PT-03).
 - **2.213.1** (2026-12-28) Synchronised with DS 2.213.1: CD-34, a card of a form step has one card padding under its header and a table inside it keeps the box of the DS table (`52-login.css`).
 - **2.213.0** (2026-12-18) Synchronised with DS 2.213.0: `DetailItem` has the prop `hint` (an info icon on the label of a less familiar datum, DL-05). The HTML starter gets no code change: put its tooltip button on the label.
 - **2.212.0** (2026-12-17) Synchronised with DS 2.212.1: CSS `73-row-summary.css`, `08-drawer.css` and `index.css`; the preference Row summary in My preferences (`js/prefs.js`, `js/shell.js`, no Done button in the sub-views, RSM-06) and its texts; the list example page has the states `rs` and `rs-open` (the panel of the first row, `js/pages/examples.js`); the Design pages (en, id) have the Row summary page; dark neutrals as CL-07 (`js/tokens/palette.js`).

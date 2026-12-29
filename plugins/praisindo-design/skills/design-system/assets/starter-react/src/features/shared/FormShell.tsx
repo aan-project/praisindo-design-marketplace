@@ -5,6 +5,7 @@
 //   vertical: the whole form as one page, the vertical Wizard is the rail in the right column above the card of actions, no Back and Next.
 // A step holds one or more cards (`cards`, DK-28: group the fields first). A form of one group has no Wizard and no toggle (`cardTitle`). The buttons are NEVER the footer of a card (DK-27), stacked Back, the action, Cancel LAST (DK-29). The tools row (DK-26) is above the card of actions: Tips always, Recent activity only for a record that already exists, Data readiness only for data that needs an integration.
 // Warns when the person leaves with unsaved changes (DR-06). Made of existing parts only (PageHeader, Wizard, Card, DetailLayout, Dialog, Drawer, SegmentedControl).
+import { useReportDirty } from '../../lib/pageDirty';
 import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { PageHeader } from '../../app/shell/PageHead';
@@ -46,6 +47,7 @@ export const ftTips = (t: (k: string) => string, page: string, n: number): strin
 export function FormShell({ title, sub, parents, crumb, layoutKey = 'form', defaultLayout = 'v', dirty, onLeave, footer, groups, cardTitle, children, tips, activity, readiness, aside }: FormShellProps) {
   const { t } = usePrefs(), multi = !!groups && groups.length >= 2;
   const [tool, setTool] = useState<'tips' | 'act' | 'rd' | null>(null), [layout, setLayout] = useFormLayout(layoutKey, defaultLayout), [ask, setAsk] = useState(false), [sec, setSec] = useState(0), [step, setStep] = useState(0);
+  useReportDirty(dirty);   // the workspace tab of a form with unsaved input shows a dot (rule PT-03)
   const vert = multi && layout === 'v', leave = () => { if (dirty) setAsk(true); else onLeave(); };
   const last = multi ? groups!.length - 1 : 0, at = Math.min(step, last);
   // content: the cards of the groups (vertical: all of them as sections with an id; horizontal: the current one)

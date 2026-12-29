@@ -41,3 +41,8 @@ Ids are those of the Praisindo owner rules register. Lines marked **[guidance]**
 **Meet.** Write no hint, tip or note that says the product is a prototype or a demo. A note explains behaviour in plain words without those words.
 **Check.** Search the i18n files and pages for "prototype" and "demo".
 **Guarded in Praisindo by** a unit test.
+
+### PW-01
+**Rule.** Texts, labels and descriptions use words the user understands: a text in the user's language does not mix in a foreign word that has a plain word in that language, and a sentence does not use developer words. Product names stay, and wording the owner fixed stays until the owner changes it.
+**Meet.** Write every text in both languages with everyday words; keep one glossary for the product (one term, one word) and use it in the screens, the help texts and the messages.
+**Check.** Read each screen in each language: no developer word, no foreign word that has a plain equivalent, and the same thing has the same name everywhere.

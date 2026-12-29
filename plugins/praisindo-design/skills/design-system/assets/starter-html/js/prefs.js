@@ -28,6 +28,7 @@ export const prefs = (brand) => {
   p.items = Object.fromEntries(PANEL_ITEMS.map((k) => [k, it[k] === 'toolbar' ? 'toolbar' : 'sidebar']));
   p.cards = resolveCards(ovr.cards);
   p.rowSummary = ovr.rowSummary === 'panel' ? 'panel' : 'off';
+  p.pageTabs = ovr.pageTabs === 'on' ? 'on' : 'off';   // PT-01
   return p;
 };
 /** Reset to defaults (My Preferences): every personal override goes, the brand is untouched. */

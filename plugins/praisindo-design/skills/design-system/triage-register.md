@@ -30,7 +30,6 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | SB-11 | Shell / Sidebar | Level-1 items are 32px (padding 0 8px, gap 12px), level-2 also 32px with padding-left 40px (level 2 differs from level 1 by indent only), the sub-menu | U | ya |
 | SB-12 | Shell / Sidebar | Group titles (.ngt) are uppercase, letter-spacing .08em, weight 500, neutral subtle-3 (caption) | U | ya |
 | SB-13 | Shell / Sidebar | No divider between groups when expanded (12px gap); the divider shows when collapsed | U | ya |
-| SB-14 | Shell / Sidebar | The demo role switcher is in the avatar menu (four roles: Administrator, RM, Supervisor, Marketing; it was six until 2026-10-30) and nowhere else in t | D | tidak |
 | SB-15 | Shell / Sidebar | Menu items are grouped under caption headings, Home stands alone, and so does Help Center, the last item of every role (HC-01, keputusan owner 2026-11 | U | ya |
 | SB-16 | Shell / Sidebar | Menu order: Marketing has its workspace right after Home; Admin reads Users & Roles, Rules, Data & Integration, then Problem reports (IR-10), Branding | D | tidak |
 | SB-18 | Shell / Sidebar | The collapsed sidebar shows the logo mark and hides labels and group titles (the tip card and its lightbulb link are gone: SB-31; owner revision 2026- | U | ya |
@@ -865,3 +864,8 @@ The working file of the skill sync (`node scripts/rules-coverage.mjs --triage tr
 | DL-05 | (2.213.0 sync) | info icon on the label of a less familiar datum in a detail list | U | ya |
 | DR-16 | (2.213.0 sync) | the Reschedule task drawer is size md (product screen) | D | tidak |
 | RSM-09 | (2.212.0 sync) | split long data into named facts on the agent initiative | U | ya |
+| PT-01 | (2.215.0 sync) | the Page tabs preference in My preferences, Off by default | U | ya |
+| PT-02 | (2.215.0 sync) | the bar of the open pages, 8 at most, Home pinned | U | ya |
+| PT-03 | (2.215.0 sync) | a dot for unsaved input and a question before closing | U | ya |
+| PW-01 | (2.215.0 sync) | words the user understands | U | ya |
+| SB-14 | (2.215.0 sync) | no role switcher in the avatar menu of the product (demo roles) | D | tidak |

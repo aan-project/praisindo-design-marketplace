@@ -8,6 +8,7 @@ import { select } from './select.js';
 import { session, signOut } from './session.js';
 import { esc, icon, button, drawer, pageHead, card, menu, midText } from './ui.js';
 import { sideSearch } from './sidesearch.js';
+import { renderTabs } from './workspacetabs.js';
 
 const S = { brand: null, page: { route: 'home' }, mnav: false, still: false, ov: null, onRoute: () => {} };
 export const state = S;
@@ -87,6 +88,8 @@ export function renderChrome() {
     tool.setAttribute('aria-label', t('tb.label'));
     tool.innerHTML = `${inTb('search') ? `<div class="tool-s">${sideSearch({ id: 'sq-tool', placement: 'below' })}</div>` : ''}<span class="grow"></span>${inTb('lang') ? langNode : ''}${inTb('theme') ? themeNode : ''}${UTIL.filter((u) => inTb(u.k)).map(utilNode).join('')}${inTb('profile') ? userBtn(true) : ''}`;
   } else tool?.remove();
+  // the pages a person keeps open (PT-01, PT-02): a bar under the topbar, not on a phone
+  renderTabs({ mn, on: p.pageTabs === 'on' && !mq('(max-width: 640px)'), page: pg, key: routeKey(pg), t, allowed: (r) => !ROUTE_META[r]?.admin || session.admin });
 }
 
 // PP-09: the toolbar goes away on a scroll down and comes back on a small scroll up; at the top of the page it is where it always is
@@ -136,6 +139,7 @@ function prefsDrawer() {
   const body = `<div class="al i-info" role="alert">${icon('info')}<span>${esc(t('prefs.noteG'))}</span></div>`
     + seg('pf-fs', t('prefs.fs'), p.fs, [['small', t('prefs.small')], ['regular', t('prefs.regular')], ['large', t('prefs.large')]])
     + seg('pf-table', t('prefs.table'), p.table, [['sm', t('size.sm')], ['md', t('size.md')], ['lg', t('size.lg')]])
+    + seg('pf-pt', t('prefs.pt.t'), p.pageTabs, [['off', t('prefs.pt.v.off')], ['on', t('prefs.pt.v.on')]]) + `<p class="mut">${esc(t('prefs.pt.h'))}</p>`
     + `<div class="prefs-links"><a class="li prefs-link" href="#" role="button" data-rows><span class="hp-ic i-brand">${icon('view_sidebar')}</span><div class="m"><span class="t">${esc(t('prefs.rs.t'))}</span><span class="mut">${esc(t('prefs.rs.l'))}</span></div>${icon('chevron_right')}</a><a class="li prefs-link" href="#" role="button" data-panel><span class="hp-ic i-brand">${icon('dashboard_customize')}</span><div class="m"><span class="t">${esc(t('prefs.panel'))}</span><span class="mut">${esc(t('prefs.panelL'))}</span></div>${icon('chevron_right')}</a><a class="li prefs-link" href="#" role="button" data-view="stat"><span class="hp-ic i-brand">${icon('space_dashboard')}</span><div class="m"><span class="t">${esc(t('prefs.sv.t'))}</span><span class="mut">${esc(t('prefs.sv.l'))}</span></div>${icon('chevron_right')}</a><a class="li prefs-link" href="#" role="button" data-view="kpi"><span class="hp-ic i-brand">${icon('bar_chart')}</span><div class="m"><span class="t">${esc(t('prefs.kv.t'))}</span><span class="mut">${esc(t('prefs.kv.l'))}</span></div>${icon('chevron_right')}</a></div>`;
   const d = drawer({ title: t('prefs.title'), bodyHtml: body, closeLabel: t('lg.close'), footerHtml: button({ label: t('prefs.reset2'), type: 'transparent', intent: 'neutral', attrs: 'data-reset' }) + button({ label: t('prefs.done'), attrs: 'data-done' }) });
   d.el.querySelector('[data-done]').addEventListener('click', d.close);
@@ -143,7 +147,7 @@ function prefsDrawer() {
   d.el.querySelector('[data-rows]').addEventListener('click', (e) => { e.preventDefault(); d.close(); rowsDrawer(); });
   d.el.querySelector('[data-panel]').addEventListener('click', (e) => { e.preventDefault(); d.close(); panelDrawer(); });
   for (const v of d.el.querySelectorAll('[data-view]')) v.addEventListener('click', (e) => { e.preventDefault(); d.close(); cardDrawer(v.dataset.view); });
-  for (const [id, k] of [['pf-fs', 'fs'], ['pf-table', 'table']]) d.el.querySelector('#' + id).addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { setPref(k, b.dataset.v); S.onRoute(true); d.close(); prefsDrawer(); } });
+  for (const [id, k] of [['pf-fs', 'fs'], ['pf-table', 'table'], ['pf-pt', 'pageTabs']]) d.el.querySelector('#' + id).addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { setPref(k, b.dataset.v); S.onRoute(true); d.close(); prefsDrawer(); } });
 }
 /** The third and the fourth drawer of My preferences: Stat view and KPI view (rule PP-05): the look of the cards in each place, the choice of one card or separate cards first. The options of a look are the registry
  *  `js/tokens/cardLooks.js`, so a look that is added there appears here by itself (WG-14). */

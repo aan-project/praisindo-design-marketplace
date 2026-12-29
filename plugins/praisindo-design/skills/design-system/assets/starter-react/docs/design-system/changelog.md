@@ -4,6 +4,8 @@ One line per change, newest first, format `- **MAJOR.MINOR.PATCH** (date) text` 
 
 The history below is the design system's own, one condensed line per version (1.53.0 to 2.172.0, then one line per update). Add the project's updates above it, newest first.
 
+- **2.215.0** (2026-12-29) Texts use words the user understands (PW-01); the styles of the demo role switcher are removed.
+- **2.214.0** (2026-12-28) Page tabs: `WorkspaceTabs` and the preference Off / On in My preferences (PT-01 to PT-03).
 - **2.213.1** (2026-12-28) Synchronised with DS 2.213.1: CD-34, a card of a form step has one card padding under its header and a table inside it keeps the box of the DS table (`52-login.css`).
 - **2.213.0** (2026-12-18) Synchronised with DS 2.213.0: `DetailItem` has the prop `hint` (an info icon on the label of a less familiar datum, DL-05).
 - **2.212.0** (2026-12-17) Synchronised with DS 2.212.1: the Row summary as a default (RSM-01 to RSM-09): `RowSummaryLayout` and `RowSummaryPanel` (`design-system/components/RowSummary.tsx`), the hooks `useRowSummary` and `useToolbarMore` (`features/shared`), `73-row-summary.css`, the one-row toolbar at any width (`08-drawer.css`, RSM-04), the preference Row summary in My preferences (Off by default) and the sub-views of My preferences without a Done button (RSM-06), the list example page with the panel, the Row summary page of the Design System; dark neutrals back to the mobile values (CL-07: `palette.ts`, Colors page).

@@ -617,5 +617,4 @@
  "prefs.rs.v.off": "Mati",
  "prefs.rs.v.panel": "Panel samping",
  "rsm.title": "Ringkasan",
- "rsm.close": "Tutup ringkasan"
-}
+ "rsm.close": "Tutup ringkasan", "prefs.pt.t": "Tab halaman", "prefs.pt.h": "Setiap halaman yang dibuka tetap ada sebagai tab di atas, paling banyak 8; yang paling lama ditutup lebih dulu. Hanya tablet dan desktop.", "prefs.pt.v.off": "Mati", "prefs.pt.v.on": "Nyala", "pt.aria": "Halaman terbuka", "pt.close": "Tutup {n}", "pt.menu": "Menu tab", "pt.open": "Halaman terbuka ({n} dari 8)", "pt.closeThis": "Tutup tab ini", "pt.closeOthers": "Tutup tab lain", "pt.closeAll": "Tutup semua tab", "pt.unsaved": "belum disimpan"}

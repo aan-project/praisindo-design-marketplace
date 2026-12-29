@@ -22,6 +22,9 @@ import { SidebarSearch } from './SidebarSearch';
 import { Topbar, useMediaQuery } from './Topbar';
 import { UtilMore } from './UtilMore';
 import { UserMenu } from './UserMenu';
+import { useWorkspaceTabs } from './useWorkspaceTabs';
+import { WorkspaceTabs } from '../../design-system/components/WorkspaceTabs';
+import { Dialog } from '../../design-system/components/Modal';
 
 function NavCnt({ n }: { n: number }) {
   if (!n) return null;
@@ -148,6 +151,8 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
     ...UTIL.map((u): RowItem => ({ k: u.k, node: u.node, label: t(u.labelKey), ic: u.icon, run: () => undefined })),
   ].filter((i) => !inTb(i.k));
   const vis = rowItems.slice(0, 3), more = rowItems.slice(3);
+  const tabsOn = prefs.pageTabs === 'on' && !phone;   // PT-01, PT-02: not on a phone
+  const ws = useWorkspaceTabs(page, !!sess.admin, tabsOn);
   const user = (variant?: 'top') => <UserMenu variant={variant} onProfile={() => setDrawer('profile')} onPrefs={() => setDrawer('prefs')} />;
   return (
     <div className={`shell${coll ? ' coll' : ''}${still && coll ? ' nohov' : ''}${mnav ? ' mnav' : ''}`}>
@@ -176,6 +181,8 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
             <span className="grow" />
             {inTb('lang') ? langNode : null}{inTb('theme') ? themeNode : null}{UTIL.filter((u) => inTb(u.k)).map((u) => <Fragment key={u.k}>{u.node}</Fragment>)}{inTb('profile') ? user('top') : null}
           </header>) : null}
+        {tabsOn ? <WorkspaceTabs {...ws.props} /> : null}
+        {ws.ask ? <Dialog kind="warning" title={t('mf.leave.t')} text={t('mf.leave.d')} ok={{ label: t('mf.leave.b'), onClick: ws.ask.ok }} cancel={{ label: t('mf.stay'), onClick: ws.ask.cancel }} onClose={ws.ask.cancel} /> : null}
         <main className="ct">{allowed ? children : <Restricted route={routeKeyOf(page)} />}</main>
       </div>
     </div>
